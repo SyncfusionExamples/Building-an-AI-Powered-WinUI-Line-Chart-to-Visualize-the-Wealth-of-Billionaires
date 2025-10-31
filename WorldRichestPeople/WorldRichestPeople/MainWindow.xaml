@@ -1,0 +1,206 @@
+<Window
+    x:Class="WorldRichestPeople.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WorldRichestPeople"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:chart="using:Syncfusion.UI.Xaml.Charts"
+    mc:Ignorable="d"
+    Title="WorldRichestPeople">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid Padding="16" Background="#F0F4F8">
+        <Grid.DataContext>
+            <local:RichestPeopleViewModel />
+        </Grid.DataContext>
+
+        <Grid.Resources>
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="#E3F2FD" />
+            <SolidColorBrush x:Key="CardBorderBrush" Color="#64B5F6" />
+            <CornerRadius x:Key="CardCornerRadius">12</CornerRadius>
+            <Thickness x:Key="CardPadding">16</Thickness>
+            <Style x:Key="CardBorderStyle" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}" />
+                <Setter Property="CornerRadius" Value="{StaticResource CardCornerRadius}" />
+                <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+                <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="410" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.ColumnSpan="2" BorderThickness="2" Style="{StaticResource CardBorderStyle}" Margin="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+                <Path
+            Data="M5,20.274983L2,23.405995 2,28.999986 5,28.999986z M20,18.843986L17,21.973989 17,28.943986 20,28.943986z M12,18.150992L12,28.943986 15,28.943986 15,21.281987z M10,16.161994L7,19.291999 7,28.999986 10,28.999986z M25,14.147988L22,17.278998 22,28.943986 25,28.943986z M27,12.532999L27,28.943986 30,28.943986 30,15.662987z M1.572998,0L30.427002,0C31.295959,-3.3807737E-08,32,0.70100364,32,1.5659933L32,30.434999C32,31.299989,31.295959,31.999999,30.427002,31.999999L1.572998,31.999999C0.70397949,31.999999,0,31.299989,0,30.434999L0,21.524983 9.9439697,11.626993 16.329956,17.982993 26.305969,8.0549889 29,10.907999 29,2.9880052 21.214966,2.9880052 24.08197,5.8419924 16.329956,13.555993 9.9439697,7.1999936 0,17.097999 0,1.5659933C0,0.70100364,0.70397949,-3.3807737E-08,1.572998,0z"
+            Fill="Black"
+            Width="24"
+            Height="24"
+            Stretch="Uniform" />
+
+                <TextBlock
+            Text="Top 10 Billionaires in the World by Net Worth in Billions"
+            FontSize="22"
+            FontWeight="SemiBold"
+            VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="0" BorderThickness="2" Style="{StaticResource CardBorderStyle}" Margin="10">
+            <chart:SfCartesianChart Margin="10">
+                <chart:SfCartesianChart.XAxes>
+                    <chart:CategoryAxis Header="Billionaire Name" LabelPlacement="BetweenTicks" LabelRotation="45"/>
+                </chart:SfCartesianChart.XAxes>
+                <chart:SfCartesianChart.YAxes>
+                    <chart:NumericalAxis Header="Net Worth (in USD Billions)"
+                                         Minimum="0"
+                                         Interval="50">
+                        <chart:NumericalAxis.LabelStyle>
+                            <chart:LabelStyle LabelFormat="$#0B" />
+                        </chart:NumericalAxis.LabelStyle>
+                    </chart:NumericalAxis>
+                </chart:SfCartesianChart.YAxes>
+
+                <chart:LineSeries
+                    Fill="#2196F3"
+                    ItemsSource="{Binding Data}"
+                    XBindingPath="Name"
+                    YBindingPath="NetWorth"
+                    ShowDataLabels="True">
+                    <chart:LineSeries.DataLabelSettings>
+                        <chart:CartesianDataLabelSettings
+					UseSeriesPalette="False" Position="Outer" Format="$#0B"/>
+                    </chart:LineSeries.DataLabelSettings>
+                </chart:LineSeries>
+            </chart:SfCartesianChart>
+        </Border>
+
+        <Grid Grid.Row="1" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="12" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Margin="10" BorderThickness="2">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                        <TextBlock Text="Select Year:" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"/>
+                        <ComboBox
+                            Background="#D0E3FF"
+                            Width="180"
+                            ItemsSource="{Binding Years}"
+                            SelectedItem="{Binding SelectedYearString, Mode=TwoWay}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+
+            <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="10,0,10,10" BorderThickness="2">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="Top 10 Billionaires Profiles"
+                               HorizontalAlignment="Center"
+                               FontWeight="SemiBold"
+                               FontSize="16" />
+
+                    <ListView
+                        Grid.Row="2"
+                        ItemsSource="{Binding Data}"
+                        SelectionMode="None"
+                        IsItemClickEnabled="False"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12" Margin="0,6,0,6" Background="#D0E3FF" CornerRadius="8" Width="350">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <!-- First Row: Name | Age | Net Worth -->
+                                        <Grid Grid.Row="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Name: Left -->
+                                            <TextBlock
+                                                Grid.Column="0"
+                                                Text="{Binding Name}"
+                                                FontSize="16"
+                                                FontWeight="SemiBold"
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Left" />
+
+                                            <!-- Age: Center -->
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10,0">
+                                                <TextBlock Text="Age:" Foreground="#FF4B5563" />
+                                                <TextBlock Text="{Binding Age}" Foreground="#FF4B5563" Margin="4,0,0,0" />
+                                            </StackPanel>
+
+                                            <!-- Net Worth: Right -->
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="25,0,0,0">
+                                                <TextBlock Text="$" FontSize="16" FontWeight="Bold" Foreground="#FF0F766E" />
+                                                <TextBlock Text="{Binding NetWorth}" FontSize="16" FontWeight="Bold" Foreground="#FF0F766E" Margin="2,0,0,0"/>
+                                                <TextBlock Text="B" FontSize="16" FontWeight="Bold" Foreground="#FF0F766E" Margin="2,0,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- Second Row: Nationality | Source -->
+                                        <Grid Grid.Row="1" Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Nationality: Left -->
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,16,0">
+                                                <TextBlock Text="Nationality:" Foreground="#FF4B5563" />
+                                                <TextBlock Text="{Binding Nationality}" Foreground="#FF4B5563" Margin="4,0,0,0" />
+                                            </StackPanel>
+
+                                            <!-- Source: Right -->
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <TextBlock Text="Source:" Foreground="#FF4B5563" />
+                                                <TextBlock Text="{Binding PrimarySource}" Foreground="#FF4B5563" Margin="4,0,0,0" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="0" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                    </ListView>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
