@@ -1,6 +1,6 @@
-﻿using System;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
@@ -11,13 +11,15 @@ namespace WorldRichestPeople
         private readonly RichestPeopleAIService service = new RichestPeopleAIService();
 
         private ObservableCollection<RichestPeopleModel> data = new ObservableCollection<RichestPeopleModel>();
+        private ObservableCollection<RichestPeopleModel> sortedData = new ObservableCollection<RichestPeopleModel>();
+        private bool isBusy = true;
 
         public ObservableCollection<string> Years { get; } = new ObservableCollection<string>
         {
-            "2020", "2021", "2022", "2023", "2024", "2025"
+           "2018", "2019", "2020", "2021", "2022", "2023"
         };
 
-        private int selectedYear = DateTime.UtcNow.Year;
+        private int selectedYear = 2023;
 
         public int SelectedYear
         {
@@ -59,6 +61,33 @@ namespace WorldRichestPeople
             }
         }
 
+        public ObservableCollection<RichestPeopleModel> SortedData
+        {
+            get => sortedData;
+            set
+            {
+                if (sortedData != value)
+                {
+                    sortedData = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool IsBusy
+        {
+            get
+            {
+                return isBusy;
+            }
+
+            set
+            {
+                isBusy = value;
+                OnPropertyChanged(nameof(IsBusy));
+            }
+        }
+
         public RichestPeopleViewModel()
         {
             _ = RefreshForSelectedYearAsync();
@@ -66,8 +95,18 @@ namespace WorldRichestPeople
 
         public async Task RefreshForSelectedYearAsync()
         {
+            IsBusy = true;
             var list = await service.GetTopRichestByYear(SelectedYear);
             Data = new ObservableCollection<RichestPeopleModel>(list);
+            SortedData = new ObservableCollection<RichestPeopleModel>(Data
+                .OrderByDescending(x => x.NetWorth)
+                .Select((person, index) =>
+                {
+                    person.Rank = index + 1; // Assign rank based on position
+                    return person;
+                }));
+
+            IsBusy = false;
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

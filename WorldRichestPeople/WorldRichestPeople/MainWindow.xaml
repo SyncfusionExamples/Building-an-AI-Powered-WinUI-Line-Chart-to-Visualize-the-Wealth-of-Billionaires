@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:chart="using:Syncfusion.UI.Xaml.Charts"
+    xmlns:notification="using:Syncfusion.UI.Xaml.Notifications"
     mc:Ignorable="d"
     Title="WorldRichestPeople">
 
@@ -13,9 +14,9 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid Padding="16" Background="#F0F4F8">
+    <Grid x:Name="grid" Padding="16" Background="#F0F4F8">
         <Grid.DataContext>
-            <local:RichestPeopleViewModel />
+            <local:RichestPeopleViewModel x:Name="viewModel"/>
         </Grid.DataContext>
 
         <Grid.Resources>
@@ -61,6 +62,21 @@
 
         <Border Grid.Row="1" Grid.Column="0" BorderThickness="2" Style="{StaticResource CardBorderStyle}" Margin="10">
             <chart:SfCartesianChart Margin="10">
+
+                <chart:SfCartesianChart.Resources>
+
+                    <local:DataLabelConverter x:Key="dataLabelConverter"/>
+                    <DataTemplate x:Key="dataLabelTemplate">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Width="12" Height="12" 
+                                  Fill="{Binding Converter={StaticResource dataLabelConverter}, ConverterParameter='Fill'}"
+                                  Data="{Binding Converter={StaticResource dataLabelConverter}}"/>
+                            <TextBlock Text="{Binding YData}"/>
+                            <TextBlock Text="B"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </chart:SfCartesianChart.Resources>
+
                 <chart:SfCartesianChart.XAxes>
                     <chart:CategoryAxis Header="Billionaire Name" LabelPlacement="BetweenTicks" LabelRotation="45"/>
                 </chart:SfCartesianChart.XAxes>
@@ -82,7 +98,8 @@
                     ShowDataLabels="True">
                     <chart:LineSeries.DataLabelSettings>
                         <chart:CartesianDataLabelSettings
-					UseSeriesPalette="False" Position="Outer" Format="$#0B"/>
+					UseSeriesPalette="False" Position="Outer" Format="$#0B"
+                            Context="DataLabelItem" ContentTemplate="{StaticResource dataLabelTemplate}"/>
                     </chart:LineSeries.DataLabelSettings>
                 </chart:LineSeries>
             </chart:SfCartesianChart>
@@ -125,7 +142,7 @@
 
                     <ListView
                         Grid.Row="2"
-                        ItemsSource="{Binding Data}"
+                        ItemsSource="{Binding SortedData}"
                         SelectionMode="None"
                         IsItemClickEnabled="False"
                         ScrollViewer.VerticalScrollBarVisibility="Auto">
@@ -202,5 +219,9 @@
                 </Grid>
             </Border>
         </Grid>
+
+        <notification:SfBusyIndicator Grid.Row="1" Grid.Column="0" IsActive="{Binding IsBusy}" AnimationType="DoubleCircle" SizeFactor="0.7"/>
+        <notification:SfBusyIndicator Grid.Row="1" Grid.Column="1" IsActive="{Binding IsBusy}" AnimationType="DoubleCircle" SizeFactor="0.7"/>
+
     </Grid>
 </Window>

@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -14,17 +17,40 @@ namespace WorldRichestPeople
         internal const string Endpoint = "YOUR_END_POINT_NAME";
         internal const string DeploymentName = "DEPLOYMENT_NAME";
         internal const string Key = "API_KEY";
+        internal bool IsValid { get; set; }
 
         internal IChatClient? Client { get; set; }
 
         public RichestPeopleAIService()
         {
+            _ = ValidateCredential();
+        }
+
+        internal async Task ValidateCredential()
+        {
             GetAzureOpenAIClient();
+
+            try
+            {
+                if (Client != null)
+                {
+                    IsValid = true;
+                    await Client!.CompleteAsync("Hello, AI Validation");
+                }
+                else
+                {
+                    IsValid = false;
+                }
+            }
+            catch (Exception)
+            {
+                IsValid = false;
+            }
         }
 
         public async Task<List<RichestPeopleModel>> GetTopRichestByYear(int year)
         {
-            try
+            if(IsValid)
             {
                 var systemMessage =
                     "You generate structured datasets. Output only valid JSON array with exactly 10 objects.";
@@ -57,9 +83,31 @@ namespace WorldRichestPeople
 
                 return new List<RichestPeopleModel>();
             }
-            catch
+            else
             {
-                return new List<RichestPeopleModel>();
+                var executingAssembly = typeof(App).GetTypeInfo().Assembly;
+
+                using (var stream = executingAssembly.GetManifestResourceStream("WorldRichestPeople.Resources.billionariedata.json"))
+                {
+                    if (stream == null)
+                    {
+                        return new List<RichestPeopleModel>();
+                    }
+
+                    using (var textStream = new StreamReader(stream))
+                    {
+                        string json = textStream.ReadToEnd();
+
+                        var allData = JsonSerializer.Deserialize<Dictionary<string, List<RichestPeopleModel>>>(
+                            json,
+                            new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
+                        );
+
+                        return allData.TryGetValue(year.ToString(), out var list)
+                            ? list.Select((p, i) => { p.Rank = i + 1; return p; }).ToList()
+                            : new List<RichestPeopleModel>();
+                    }
+                }
             }
         }
 

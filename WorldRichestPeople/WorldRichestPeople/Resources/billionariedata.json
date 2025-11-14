@@ -1,0 +1,470 @@
+{
+  "2018": [
+    {
+      "Name": "Jeff Bezos",
+      "NetWorth": 112,
+      "Age": 54,
+      "Nationality": "American",
+      "PrimarySource": "Amazon",
+      "Rank": 1
+    },
+    {
+      "Name": "Bill Gates",
+      "NetWorth": 90,
+      "Age": 62,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 2
+    },
+    {
+      "Name": "Warren Buffett",
+      "NetWorth": 84,
+      "Age": 87,
+      "Nationality": "American",
+      "PrimarySource": "Berkshire Hathaway",
+      "Rank": 3
+    },
+    {
+      "Name": "Bernard Arnault",
+      "NetWorth": 72,
+      "Age": 69,
+      "Nationality": "French",
+      "PrimarySource": "LVMH",
+      "Rank": 4
+    },
+    {
+      "Name": "Mark Zuckerberg",
+      "NetWorth": 71,
+      "Age": 33,
+      "Nationality": "American",
+      "PrimarySource": "Facebook",
+      "Rank": 5
+    },
+    {
+      "Name": "Amancio Ortega",
+      "NetWorth": 70,
+      "Age": 81,
+      "Nationality": "Spanish",
+      "PrimarySource": "Zara",
+      "Rank": 6
+    },
+    {
+      "Name": "Carlos Slim Helu",
+      "NetWorth": 67.1,
+      "Age": 78,
+      "Nationality": "Mexican",
+      "PrimarySource": "Telecom",
+      "Rank": 7
+    },
+    {
+      "Name": "Charles Koch",
+      "NetWorth": 60,
+      "Age": 82,
+      "Nationality": "American",
+      "PrimarySource": "Koch Industries",
+      "Rank": 8
+    },
+    {
+      "Name": "David Koch",
+      "NetWorth": 60,
+      "Age": 77,
+      "Nationality": "American",
+      "PrimarySource": "Koch Industries",
+      "Rank": 8
+    },
+    {
+      "Name": "Larry Ellison",
+      "NetWorth": 58.5,
+      "Age": 73,
+      "Nationality": "American",
+      "PrimarySource": "Oracle",
+      "Rank": 10
+    }
+  ],
+  "2019": [
+    {
+      "Name": "Jeff Bezos",
+      "NetWorth": 131,
+      "Age": 55,
+      "Nationality": "American",
+      "PrimarySource": "Amazon",
+      "Rank": 1
+    },
+    {
+      "Name": "Bill Gates",
+      "NetWorth": 96.5,
+      "Age": 64,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 2
+    },
+    {
+      "Name": "Warren Buffett",
+      "NetWorth": 82.5,
+      "Age": 88,
+      "Nationality": "American",
+      "PrimarySource": "Berkshire Hathaway",
+      "Rank": 3
+    },
+    {
+      "Name": "Bernard Arnault",
+      "NetWorth": 76,
+      "Age": 70,
+      "Nationality": "French",
+      "PrimarySource": "LVMH",
+      "Rank": 4
+    },
+    {
+      "Name": "Carlos Slim Helu",
+      "NetWorth": 64,
+      "Age": 79,
+      "Nationality": "Mexican",
+      "PrimarySource": "Telecom",
+      "Rank": 5
+    },
+    {
+      "Name": "Amancio Ortega",
+      "NetWorth": 62.7,
+      "Age": 82,
+      "Nationality": "Spanish",
+      "PrimarySource": "Zara",
+      "Rank": 6
+    },
+    {
+      "Name": "Larry Ellison",
+      "NetWorth": 62.5,
+      "Age": 74,
+      "Nationality": "American",
+      "PrimarySource": "Oracle",
+      "Rank": 7
+    },
+    {
+      "Name": "Mark Zuckerberg",
+      "NetWorth": 62.3,
+      "Age": 35,
+      "Nationality": "American",
+      "PrimarySource": "Facebook",
+      "Rank": 8
+    },
+    {
+      "Name": "Michael Bloomberg",
+      "NetWorth": 55.5,
+      "Age": 77,
+      "Nationality": "American",
+      "PrimarySource": "Bloomberg LP",
+      "Rank": 9
+    },
+    {
+      "Name": "Larry Page",
+      "NetWorth": 50.8,
+      "Age": 47,
+      "Nationality": "American",
+      "PrimarySource": "Google",
+      "Rank": 10
+    }
+  ],
+  "2020": [
+    {
+      "Name": "Jeff Bezos",
+      "NetWorth": 179,
+      "Age": 56,
+      "Nationality": "American",
+      "PrimarySource": "Amazon",
+      "Rank": 1
+    },
+    {
+      "Name": "Bill Gates",
+      "NetWorth": 111,
+      "Age": 64,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 2
+    },
+    {
+      "Name": "Mark Zuckerberg",
+      "NetWorth": 85,
+      "Age": 36,
+      "Nationality": "American",
+      "PrimarySource": "Facebook",
+      "Rank": 3
+    },
+    {
+      "Name": "Elon Musk",
+      "NetWorth": 68,
+      "Age": 48,
+      "Nationality": "American",
+      "PrimarySource": "Tesla, SpaceX",
+      "Rank": 4
+    },
+    {
+      "Name": "Alice Walton",
+      "NetWorth": 54.4,
+      "Age": 70,
+      "Nationality": "American",
+      "PrimarySource": "Walmart",
+      "Rank": 5
+    },
+    {
+      "Name": "Jim Walton",
+      "NetWorth": 54.6,
+      "Age": 71,
+      "Nationality": "American",
+      "PrimarySource": "Walmart",
+      "Rank": 6
+    },
+    {
+      "Name": "Rob Walton",
+      "NetWorth": 54.1,
+      "Age": 75,
+      "Nationality": "American",
+      "PrimarySource": "Walmart",
+      "Rank": 7
+    }
+  ],
+  "2021": [
+    {
+      "Name": "Jeff Bezos",
+      "NetWorth": 177,
+      "Age": 57,
+      "Nationality": "American",
+      "PrimarySource": "Amazon",
+      "Rank": 1
+    },
+    {
+      "Name": "Elon Musk",
+      "NetWorth": 151,
+      "Age": 49,
+      "Nationality": "American",
+      "PrimarySource": "Tesla, SpaceX",
+      "Rank": 2
+    },
+    {
+      "Name": "Bernard Arnault",
+      "NetWorth": 150,
+      "Age": 71,
+      "Nationality": "French",
+      "PrimarySource": "LVMH",
+      "Rank": 3
+    },
+    {
+      "Name": "Bill Gates",
+      "NetWorth": 124,
+      "Age": 65,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 4
+    },
+    {
+      "Name": "Warren Buffett",
+      "NetWorth": 96,
+      "Age": 90,
+      "Nationality": "American",
+      "PrimarySource": "Berkshire Hathaway",
+      "Rank": 5
+    },
+    {
+      "Name": "Larry Ellison",
+      "NetWorth": 93,
+      "Age": 77,
+      "Nationality": "American",
+      "PrimarySource": "Oracle",
+      "Rank": 6
+    },
+    {
+      "Name": "Larry Page",
+      "NetWorth": 91.5,
+      "Age": 47,
+      "Nationality": "American",
+      "PrimarySource": "Google",
+      "Rank": 7
+    },
+    {
+      "Name": "Sergey Brin",
+      "NetWorth": 89,
+      "Age": 47,
+      "Nationality": "American",
+      "PrimarySource": "Google",
+      "Rank": 8
+    },
+    {
+      "Name": "Mukesh Ambani",
+      "NetWorth": 84.5,
+      "Age": 63,
+      "Nationality": "Indian",
+      "PrimarySource": "Reliance Industries",
+      "Rank": 9
+    },
+    {
+      "Name": "Steve Ballmer",
+      "NetWorth": 78,
+      "Age": 56,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 10
+    }
+  ],
+  "2022": [
+    {
+      "Name": "Elon Musk",
+      "NetWorth": 219,
+      "Age": 50,
+      "Nationality": "American",
+      "PrimarySource": "Tesla, SpaceX",
+      "Rank": 1
+    },
+    {
+      "Name": "Jeff Bezos",
+      "NetWorth": 171,
+      "Age": 58,
+      "Nationality": "American",
+      "PrimarySource": "Amazon",
+      "Rank": 2
+    },
+    {
+      "Name": "Bernard Arnault",
+      "NetWorth": 158,
+      "Age": 73,
+      "Nationality": "French",
+      "PrimarySource": "LVMH",
+      "Rank": 3
+    },
+    {
+      "Name": "Bill Gates",
+      "NetWorth": 129,
+      "Age": 66,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 4
+    },
+    {
+      "Name": "Warren Buffett",
+      "NetWorth": 118,
+      "Age": 91,
+      "Nationality": "American",
+      "PrimarySource": "Berkshire Hathaway",
+      "Rank": 5
+    },
+    {
+      "Name": "Larry Page",
+      "NetWorth": 111,
+      "Age": 49,
+      "Nationality": "American",
+      "PrimarySource": "Google",
+      "Rank": 6
+    },
+    {
+      "Name": "Sergey Brin",
+      "NetWorth": 107,
+      "Age": 48,
+      "Nationality": "American",
+      "PrimarySource": "Google",
+      "Rank": 7
+    },
+    {
+      "Name": "Larry Ellison",
+      "NetWorth": 106,
+      "Age": 77,
+      "Nationality": "American",
+      "PrimarySource": "Oracle",
+      "Rank": 8
+    },
+    {
+      "Name": "Steve Ballmer",
+      "NetWorth": 91.4,
+      "Age": 66,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 9
+    },
+    {
+      "Name": "Mukesh Ambani",
+      "NetWorth": 90.7,
+      "Age": 64,
+      "Nationality": "Indian",
+      "PrimarySource": "Reliance Industries",
+      "Rank": 10
+    }
+  ],
+  "2023": [
+    {
+      "Name": "Bernard Arnault & family",
+      "NetWorth": 211,
+      "Age": 74,
+      "Nationality": "France",
+      "PrimarySource": "LVMH",
+      "Rank": 1
+    },
+    {
+      "Name": "Elon Musk",
+      "NetWorth": 180,
+      "Age": 51,
+      "Nationality": "American",
+      "PrimarySource": "Tesla, SpaceX",
+      "Rank": 2
+    },
+    {
+      "Name": "Jeff Bezos",
+      "NetWorth": 114,
+      "Age": 59,
+      "Nationality": "American",
+      "PrimarySource": "Amazon",
+      "Rank": 3
+    },
+    {
+      "Name": "Larry Ellison",
+      "NetWorth": 107,
+      "Age": 78,
+      "Nationality": "American",
+      "PrimarySource": "Oracle",
+      "Rank": 4
+    },
+    {
+      "Name": "Warren Buffett",
+      "NetWorth": 106,
+      "Age": 92,
+      "Nationality": "American",
+      "PrimarySource": "Berkshire Hathaway",
+      "Rank": 5
+    },
+    {
+      "Name": "Bill Gates",
+      "NetWorth": 104,
+      "Age": 67,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 6
+    },
+    {
+      "Name": "Carlos Slim Helu & family",
+      "NetWorth": 82.5,
+      "Age": 85,
+      "Nationality": "Mexican",
+      "PrimarySource": "Telecom",
+      "Rank": 7
+    },
+    {
+      "Name": "Francoise Bettencourt Meyers & family",
+      "NetWorth": 81.6,
+      "Age": 71,
+      "Nationality": "French",
+      "PrimarySource": "L'Oréal",
+      "Rank": 8
+    },
+    {
+      "Name": "Mukesh Ambani",
+      "NetWorth": 83.4,
+      "Age": 89,
+      "Nationality": "Spanish",
+      "PrimarySource": "Zara",
+      "Rank": 9
+    },
+    {
+      "Name": "Steve Ballmer",
+      "NetWorth": 80.7,
+      "Age": 67,
+      "Nationality": "American",
+      "PrimarySource": "Microsoft",
+      "Rank": 10
+    }
+  ]
+}
