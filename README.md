@@ -27,7 +27,7 @@ This demo showcases an AI-enhanced wealth monitoring view using Syncfusion WinUI
 - Interactive charts for historical trends and comparisons
 - Clean financial styling and legends for clarity
 
-![demo](https://github.com/user-attachments/assets/e6e6643e-135a-4086-bd06-844bfeb56fd1)
+![demo](https://github.com/user-attachments/assets/61918131-641f-40f1-abb1-4e76f42e0cd3)
 
 ## Why Use AI for Wealth Monitoring?
 Traditional tracking may miss sudden shifts or context. Integrating Azure OpenAI with Syncfusion WinUI Charts enables instant anomaly detection, narrative summaries, and predictive insights for better decision-making.
@@ -36,4 +36,4 @@ Traditional tracking may miss sudden shifts or context. Integrating Azure OpenAI
 ### Path too long exception
 If you are facing a path too long exception when building this example project, close Visual Studio and rename the repository to a shorter name before building the project.
 
-For a step-by-step procedure, refer to the [AI-Powered Air Pollution Monitor Dashboard Blog](https://www.syncfusion.com/blogs/post/air-quality-monitoring-with-wpf-chart).
+For a step-by-step procedure, refer to the [AI-Powered Billionaire Wealth Dashboard Blog]().
