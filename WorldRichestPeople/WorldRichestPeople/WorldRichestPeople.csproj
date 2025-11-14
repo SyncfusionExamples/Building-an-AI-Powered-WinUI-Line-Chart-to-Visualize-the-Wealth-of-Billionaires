@@ -23,9 +23,9 @@
     <Content Include="Assets\Wide310x150Logo.scale-200.png" />
   </ItemGroup>
 
-    <ItemGroup>
-	    <None Remove="Resources\billionariedata.json" />
-    </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\billionariedata.json" />
+  </ItemGroup>
 
   <ItemGroup>
     <Manifest Include="$(ApplicationManifest)" />
@@ -46,7 +46,7 @@
 	<PackageReference Include="Azure.AI.OpenAI" Version="*" />
 	<PackageReference Include="Azure.Identity" Version="*" />
 	<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.0.1-preview.1.24570.5" />
-	<PackageReference Include="Syncfusion.Notifications.WinUI" Version="31.2.10" />  
+	<PackageReference Include="Syncfusion.Notifications.WinUI" Version="*" />  
   </ItemGroup>
 
   <!--

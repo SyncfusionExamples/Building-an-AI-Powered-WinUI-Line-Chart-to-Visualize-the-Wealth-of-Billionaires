@@ -97,7 +97,7 @@
 
             <DataTemplate x:Key="CategoryAxisLabelTemplate">
                 <TextBlock Text="{Binding Content, Converter={StaticResource NameTrimConverter}}"
-                           Foreground="{StaticResource TextSecondaryBrush}" />
+                           Foreground="{StaticResource TextPrimaryBrush}" />
             </DataTemplate>
         </Grid.Resources>
 
@@ -139,11 +139,17 @@
                     <local:DataLabelConverter x:Key="dataLabelConverter"/>
                     <DataTemplate x:Key="dataLabelTemplate">
                         <StackPanel Orientation="Horizontal">
-                            <Path Width="12" Height="12" 
-                                  Fill="{Binding Converter={StaticResource dataLabelConverter}, ConverterParameter='Fill'}"
+                            <Path Width="12" Height="12"
+                                  Fill="{Binding Converter={StaticResource dataLabelConverter}, ConverterParameter=Fill}"
                                   Data="{Binding Converter={StaticResource dataLabelConverter}}"/>
-                            <TextBlock Text="{Binding YData}" Foreground="{StaticResource TextPrimaryBrush}"/>
-                            <TextBlock Text="B" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding YData}"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   FontWeight="{Binding Converter={StaticResource dataLabelConverter}, ConverterParameter=FontWeight}"
+                                   FontSize="{Binding Converter={StaticResource dataLabelConverter}, ConverterParameter=FontSize}"/>
+                            <TextBlock Text="B"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   FontWeight="{Binding Converter={StaticResource dataLabelConverter}, ConverterParameter=FontWeight}"
+                                   FontSize="{Binding Converter={StaticResource dataLabelConverter}, ConverterParameter=FontSize}"/>
                         </StackPanel>
                     </DataTemplate>
                 </chart:SfCartesianChart.Resources>
@@ -155,7 +161,7 @@
                                         MajorGridLineStyle="{StaticResource XAxisGridLineStyle}"
                                         LabelTemplate="{StaticResource CategoryAxisLabelTemplate}">
                         <chart:CategoryAxis.LabelStyle>
-                            <chart:LabelStyle Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <chart:LabelStyle Foreground="{StaticResource TextPrimaryBrush}"/>
                         </chart:CategoryAxis.LabelStyle>
                     </chart:CategoryAxis>
                 </chart:SfCartesianChart.XAxes>
@@ -169,7 +175,7 @@
                                          MajorGridLineStyle="{StaticResource YAxisGridLineStyle}">
                         <chart:NumericalAxis.LabelStyle>
                             <chart:LabelStyle LabelFormat="$#0"
-                                              Foreground="{StaticResource TextSecondaryBrush}" />
+                                              Foreground="{StaticResource TextPrimaryBrush}" />
                         </chart:NumericalAxis.LabelStyle>
                     </chart:NumericalAxis>
                 </chart:SfCartesianChart.YAxes>
@@ -319,22 +325,20 @@
         <ContentDialog x:Name="MissingApiDialog"
                Style="{StaticResource CardDialogStyle}"
                DefaultButton="Primary"
-               PrimaryButtonText="Yes, load offline"
-               SecondaryButtonText="Exit app"
+               PrimaryButtonText="Continue"
+               SecondaryButtonText="Exit"
                PrimaryButtonStyle="{StaticResource DialogActionButtonStyle}"
                SecondaryButtonStyle="{StaticResource DialogActionButtonStyle}">
             <ContentDialog.Content>
-                <Border Padding="16"
-                Background="{StaticResource CardBackgroundBrush}"
-                CornerRadius="12">
+                <Border CornerRadius="12">
                     <StackPanel Spacing="12">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Text="API credentials missing"
-                               FontSize="18"
+                            <TextBlock Text="Alert"
+                               FontSize="22"
                                FontWeight="SemiBold"
                                Foreground="{StaticResource TextPrimaryBrush}"/>
                         </StackPanel>
-                        <TextBlock Text="Your AI API credentials are not configured or are invalid. Do you want to load offline data instead?"
+                        <TextBlock Text="The Azure API key or endpoint is missing or incorrect. Please verify your credentials. You can also continue with the offline data."
                            TextWrapping="Wrap"
                            Foreground="{StaticResource TextSecondaryBrush}"
                            FontSize="14"/>
