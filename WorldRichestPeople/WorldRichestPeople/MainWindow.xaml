@@ -331,7 +331,7 @@
                SecondaryButtonStyle="{StaticResource DialogActionButtonStyle}">
             <ContentDialog.Content>
                 <Border CornerRadius="12">
-                    <StackPanel Spacing="12">
+                    <StackPanel Spacing="12" Padding="10">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock Text="Alert"
                                FontSize="22"
