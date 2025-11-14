@@ -205,7 +205,8 @@
                 <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
                     <TextBlock Text="Select Year:" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"
                                Foreground="{StaticResource TextPrimaryBrush}"/>
-                    <ComboBox
+                    <ComboBox 
+                        Width="80"
                         Margin="15,0,0,0"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
