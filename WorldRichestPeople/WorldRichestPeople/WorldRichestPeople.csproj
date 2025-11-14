@@ -23,11 +23,9 @@
     <Content Include="Assets\Wide310x150Logo.scale-200.png" />
   </ItemGroup>
 
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\billionariedata.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </EmbeddedResource>
-  </ItemGroup>
+    <ItemGroup>
+	    <None Remove="Resources\billionariedata.json" />
+    </ItemGroup>
 
   <ItemGroup>
     <Manifest Include="$(ApplicationManifest)" />
@@ -42,13 +40,13 @@
     <ProjectCapability Include="Msix" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.6901" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.251106002" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.6584" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.250916003" />
     <PackageReference Include="Syncfusion.Chart.WinUI" Version="*" />
 	<PackageReference Include="Azure.AI.OpenAI" Version="*" />
 	<PackageReference Include="Azure.Identity" Version="*" />
 	<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.0.1-preview.1.24570.5" />
-	<PackageReference Include="Syncfusion.Notifications.WinUI" Version="*" />  
+	<PackageReference Include="Syncfusion.Notifications.WinUI" Version="31.2.10" />  
   </ItemGroup>
 
   <!--

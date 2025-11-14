@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Azure;
+using Azure.AI.OpenAI;
+using Microsoft.Extensions.AI;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -6,9 +9,6 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using Azure;
-using Azure.AI.OpenAI;
-using Microsoft.Extensions.AI;
 
 namespace WorldRichestPeople
 {
@@ -17,6 +17,7 @@ namespace WorldRichestPeople
         internal const string Endpoint = "YOUR_END_POINT_NAME";
         internal const string DeploymentName = "DEPLOYMENT_NAME";
         internal const string Key = "API_KEY";
+
         internal bool IsValid { get; set; }
 
         internal IChatClient? Client { get; set; }
@@ -50,7 +51,7 @@ namespace WorldRichestPeople
 
         public async Task<List<RichestPeopleModel>> GetTopRichestByYear(int year)
         {
-            if(IsValid)
+            if (IsValid)
             {
                 var systemMessage =
                     "You generate structured datasets. Output only valid JSON array with exactly 10 objects.";

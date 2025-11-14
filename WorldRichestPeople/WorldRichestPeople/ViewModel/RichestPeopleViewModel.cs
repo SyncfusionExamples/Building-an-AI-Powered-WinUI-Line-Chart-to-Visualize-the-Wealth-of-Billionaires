@@ -19,6 +19,12 @@ namespace WorldRichestPeople
            "2018", "2019", "2020", "2021", "2022", "2023"
         };
 
+        public async Task<bool> CheckApiAsync()
+        {
+            await service.ValidateCredential();
+            return service.IsValid;
+        }
+
         private int selectedYear = 2023;
 
         public int SelectedYear
@@ -102,7 +108,7 @@ namespace WorldRichestPeople
                 .OrderByDescending(x => x.NetWorth)
                 .Select((person, index) =>
                 {
-                    person.Rank = index + 1; // Assign rank based on position
+                    person.Rank = index + 1;
                     return person;
                 }));
 

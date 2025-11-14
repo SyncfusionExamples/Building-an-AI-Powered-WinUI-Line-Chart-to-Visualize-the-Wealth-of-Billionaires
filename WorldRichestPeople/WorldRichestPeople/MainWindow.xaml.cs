@@ -1,8 +1,9 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Data;
-using Syncfusion.UI.Xaml.Charts;
 using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -14,59 +15,88 @@ namespace WorldRichestPeople
     /// </summary>
     public sealed partial class MainWindow : Window
     {
+        private bool _initialized;
+
         public MainWindow()
         {
             InitializeComponent();
         }
-    }
 
-    public class DataLabelConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, string language)
+        private async void RootHost_Loaded(object sender, RoutedEventArgs e)
         {
-            if (value is ChartDataLabel chartDataLabel)
-            {
-                var model = chartDataLabel.Item as RichestPeopleModel;
-                var para = parameter?.ToString();
+            if (_initialized) return;
+            _initialized = true;
 
-                if (model != null)
-                {
-                    switch (model.Rank)
-                    {
-                        case 1:
-                            {
-                                if (para == "Fill")
-                                {
-                                    return new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Green);
-                                }
-                                else
-                                {
-                                    return "M 6 0 L 12 12 L 0 12 Z";
-                                }
-                            }
-                        case 10:
-                            {
-                                if (para == "Fill")
-                                {
-                                    return new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Red);
-                                }
-                                else
-                                {
-                                    return "M 0 0 L 12 0 L 6 12 Z";
-                                }
-                            }
-                        default:
-                            return "";
-                    }
-                }
+            if (RootHost.DataContext is not RichestPeopleViewModel vm)
+                return;
+
+            bool apiOk;
+            try
+            {
+                apiOk = await vm.CheckApiAsync();
+            }
+            catch
+            {
+                apiOk = false;
             }
 
-            return value;
+            if (apiOk)
+            {
+                await vm.RefreshForSelectedYearAsync();
+                return;
+            }
+
+            MissingApiDialog.XamlRoot = RootHost.XamlRoot;
+
+            var result = await ShowDialogAfterOtherDialogsAsync(
+                MissingApiDialog,
+                RootHost,
+                timeout: TimeSpan.FromSeconds(60),
+                retryDelayMs: 200);
+
+            if (result == ContentDialogResult.Primary)
+            {
+                await vm.RefreshForSelectedYearAsync();
+            }
+            else if (result == ContentDialogResult.Secondary)
+            {
+                Application.Current.Exit();
+            }
+            else
+            {
+            }
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, string language)
+        private static async Task<ContentDialogResult> ShowDialogAfterOtherDialogsAsync(
+            ContentDialog dialog,
+            FrameworkElement root,
+            TimeSpan? timeout,
+            int retryDelayMs)
         {
-            throw new NotImplementedException();
+            dialog.XamlRoot = root.XamlRoot;
+
+            var sw = Stopwatch.StartNew();
+            while (true)
+            {
+                try
+                {
+                    return await dialog.ShowAsync();
+                }
+                catch (COMException)
+                {
+                    if (timeout.HasValue && sw.Elapsed >= timeout.Value)
+                        return ContentDialogResult.None;
+
+                    await Task.Delay(retryDelayMs);
+                }
+                catch (InvalidOperationException)
+                {
+                    if (timeout.HasValue && sw.Elapsed >= timeout.Value)
+                        return ContentDialogResult.None;
+
+                    await Task.Delay(retryDelayMs);
+                }
+            }
         }
     }
 }
