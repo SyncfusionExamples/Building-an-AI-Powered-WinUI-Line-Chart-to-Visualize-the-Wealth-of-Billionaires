@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WorldRichestPeople (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WorldRichestPeople (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
