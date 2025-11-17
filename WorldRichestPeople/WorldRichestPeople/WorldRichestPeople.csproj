@@ -46,6 +46,7 @@
 	<PackageReference Include="Azure.AI.OpenAI" Version="*" />
 	<PackageReference Include="Azure.Identity" Version="*" />
 	<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.0.1-preview.1.24570.5" />
+	<PackageReference Include="Syncfusion.Editors.WinUI" Version="*" />
 	<PackageReference Include="Syncfusion.Notifications.WinUI" Version="*" />  
   </ItemGroup>
 

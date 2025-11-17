@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:chart="using:Syncfusion.UI.Xaml.Charts"
     xmlns:notification="using:Syncfusion.UI.Xaml.Notifications"
+    xmlns:editors="using:Syncfusion.UI.Xaml.Editors"
     mc:Ignorable="d"
     Title="WorldRichestPeople">
 
@@ -205,8 +206,8 @@
                 <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
                     <TextBlock Text="Select Year:" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"
                                Foreground="{StaticResource TextPrimaryBrush}"/>
-                    <ComboBox 
-                        Width="80"
+                    <editors:SfComboBox
+                        Width="85"
                         Margin="15,0,0,0"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"

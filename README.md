@@ -27,7 +27,7 @@ This demo showcases an AI-enhanced wealth monitoring view using Syncfusion WinUI
 - Interactive charts for historical trends and comparisons
 - Clean financial styling and legends for clarity
 
-![demo](https://github.com/user-attachments/assets/61918131-641f-40f1-abb1-4e76f42e0cd3)
+![demo](https://github.com/user-attachments/assets/13c99855-1859-4983-aaa7-6d8d45deb3d6)
 
 ## Why Use AI for Wealth Monitoring?
 Traditional tracking may miss sudden shifts or context. Integrating Azure OpenAI with Syncfusion WinUI Charts enables instant anomaly detection, narrative summaries, and predictive insights for better decision-making.
