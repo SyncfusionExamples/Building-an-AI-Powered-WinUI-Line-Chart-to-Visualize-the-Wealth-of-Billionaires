@@ -36,4 +36,4 @@ Traditional tracking may miss sudden shifts or context. Integrating Azure OpenAI
 ### Path too long exception
 If you are facing a path too long exception when building this example project, close Visual Studio and rename the repository to a shorter name before building the project.
 
-For a step-by-step procedure, refer to the [AI-Powered Billionaire Wealth Dashboard Blog]().
+For a step-by-step procedure, refer to the [AI-Powered Billionaire Wealth Dashboard Blog](https://www.syncfusion.com/blogs/post/ai-powered-winui-line-chart).
